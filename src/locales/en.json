@@ -1,0 +1,169 @@
+{
+  "common": {
+    "prev": "Previous slide",
+    "next": "Next slide",
+    "pause": "Pause",
+    "play": "Play"
+  },
+  "header": {
+    "menus": [
+      "About",
+      "Business",
+      "Sustainability",
+      "Projects",
+      "Contact",
+      "Newsroom"
+    ]
+  },
+  "hero": {
+    "slides": [
+      {
+        "eyebrow": "VISION 2030",
+        "title": [
+          "Building trust through technology,",
+          "setting tomorrow's standard"
+        ],
+        "desc": "From materials to finished products, HANGYEOL builds a solid foundation for industry."
+      },
+      {
+        "eyebrow": "GLOBAL NETWORK",
+        "title": [
+          "Across 14 countries,",
+          "one promise of quality"
+        ],
+        "desc": "Wherever we make it, the HANGYEOL standard stays the same."
+      },
+      {
+        "eyebrow": "SUSTAINABILITY",
+        "title": [
+          "Choosing the right path,",
+          "building a better future"
+        ],
+        "desc": "Putting the environment and safety first is the HANGYEOL way."
+      }
+    ]
+  },
+  "about": {
+    "title": "A standard in manufacturing and technology since 1998",
+    "button": "Our History →",
+    "desc": [
+      "Starting with automotive parts machining, HANGYEOL has grown into materials, mobility, energy and digital businesses.",
+      "No matter how much we grow, our first principle stays the same: the promised quality, on the promised date."
+    ],
+    "stats": [
+      {
+        "num": 28,
+        "unit": "yrs",
+        "label": "In business"
+      },
+      {
+        "num": 1200,
+        "unit": "",
+        "label": "Employees"
+      },
+      {
+        "num": 14,
+        "unit": "",
+        "label": "Countries"
+      },
+      {
+        "num": 340,
+        "unit": "B KRW",
+        "label": "Annual revenue"
+      }
+    ]
+  },
+  "business": {
+    "title": "Our Business",
+    "link": "View key projects",
+    "items": [
+      {
+        "name": "Materials",
+        "desc": "We compound our own rubber and plastic materials to set the base quality of every part."
+      },
+      {
+        "name": "Components",
+        "desc": "We supply automotive sealing and anti-vibration parts to carmakers at home and abroad."
+      },
+      {
+        "name": "General Trading",
+        "desc": "Our network across 14 countries reliably connects raw materials and finished goods."
+      },
+      {
+        "name": "Sports Fashion",
+        "desc": "We work with global brands on footwear and apparel, from planning to production."
+      },
+      {
+        "name": "Chemical",
+        "desc": "We prepare for the next industry with eco-friendly materials and fine chemicals."
+      }
+    ]
+  },
+  "sustain": {
+    "title": "The right path over the easy one: our pursuit of a better future continues",
+    "items": [
+      "Social Contribution",
+      "Environment",
+      "Health & Safety",
+      "Ethics",
+      "Shared Growth",
+      "Talent Development"
+    ],
+    "goTo": "Go to slide {{num}}"
+  },
+  "projects": {
+    "title": "Key Projects",
+    "link": "View key projects",
+    "button": "Learn more →",
+    "items": [
+      {
+        "name": "North America Plant 2",
+        "meta": "Overseas · 2026",
+        "title": "Faster, closer to our customers",
+        "desc": "Our second production base for the North American market. Local production cut lead times in half."
+      },
+      {
+        "name": "Smart Factory Transition",
+        "meta": "Korea · 2025",
+        "title": "A factory run on data",
+        "desc": "Real-time monitoring on every line at Changwon Plant 1 cut the defect rate by 30%."
+      }
+    ]
+  },
+  "recruit": {
+    "title": "We're looking for people and partners to grow with",
+    "desc": "Find job openings and business inquiries right below.",
+    "careers": "Careers →",
+    "contact": "Business Inquiry →"
+  },
+  "news": {
+    "title": "Newsroom",
+    "link": "View all",
+    "types": {
+      "press": "Press Release",
+      "video": "Videos",
+      "magazine": "Magazine"
+    }
+  },
+  "footer": {
+    "menus": [
+      "About",
+      "Business",
+      "History",
+      "Sustainability",
+      "Projects",
+      "Newsroom",
+      "Contact"
+    ],
+    "familySites": [
+      "HANGYEOL Materials",
+      "HANGYEOL Mobility",
+      "HANGYEOL Energy",
+      "HANGYEOL Digital"
+    ],
+    "address": "12F HANGYEOL Tower, 00 Sejong-daero, Jung-gu, Seoul · CEO Kim Hangyeol · Business Reg. No. 000-00-00000",
+    "privacy": "Privacy Policy",
+    "terms": "Terms of Use",
+    "copy": "© 2026 HANGYEOL. All rights reserved. (Fictional company for class)"
+  }
+}
