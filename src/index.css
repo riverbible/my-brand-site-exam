@@ -124,3 +124,15 @@ body {
   opacity: 1;
   font-weight: 700;
 }
+
+.header .gnb,
+main,
+.footer {
+  transition: opacity 0.25s ease;
+}
+
+html.lang-fade .header .gnb,
+html.lang-fade main,
+html.lang-fade .footer {
+  opacity: 0;
+}

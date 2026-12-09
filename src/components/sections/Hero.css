@@ -1,0 +1,130 @@
+.hero {
+  position: relative;
+  height: 960px;
+  color: #fff;
+  background: #222;
+  overflow: hidden;
+}
+
+.hero .bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  opacity: 0;
+  transition: opacity 1s;
+}
+
+.hero .bg.active {
+  opacity: .6;
+}
+
+.hero .inner {
+  position: relative;
+  z-index: 1;
+  height: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.hero h1 {
+  font-size: 64px;
+  line-height: 1.3;
+  margin: 20px 0;
+}
+
+.hero .text {
+  animation: heroUp 0.8s both;
+}
+
+@keyframes heroUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero .controls {
+  position: absolute;
+  bottom: 80px;
+  left: 20px;
+  right: 20px;
+  max-width: 1280px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.hero .count strong {
+  font-size: 26px;
+}
+
+.hero .count span {
+  opacity: .7;
+  font-size: 14px;
+}
+
+.hero .bar {
+  width: 220px;
+  height: 2px;
+  background-color: #ffffff35;
+  margin-left: 24px;
+}
+
+.hero .bar .fill {
+  display: block;
+  height: 100%;
+  background-color: #fff;
+  animation: heroBar linear forwards;
+}
+
+.hero .bar .fill.paused {
+  animation-play-state: paused;
+}
+
+@keyframes heroBar {
+  from {
+    width: 0;
+  }
+
+  to {
+    width: 100%;
+  }
+}
+
+.hero .buttons {
+  display: flex;
+  gap: 12px;
+}
+
+.hero .buttons button {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid #ffffffb5;
+  background-color: transparent;
+  color: #ffffffd1;
+}
+
+.hero .buttons button:hover {
+  border: 1px solid #fff;
+  color: #fff;
+
+}
+
+.hero .scroll {
+  margin-left: auto;
+  font-size: 13px;
+  font-weight: 700;
+}
