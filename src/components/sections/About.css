@@ -1,0 +1,16 @@
+.about .top {
+  display: flex;
+  justify-content: space-between;
+}
+
+.about .stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  margin-top: 120px;
+}
+
+.about .stats li {
+  border-top: 2px solid #111;
+  padding-top: 24px;
+}
