@@ -1,0 +1,26 @@
+/* 로고 (Logo 컴포넌트, 헤더·푸터 공통): 마크 22×22 = 흰 막대 + 파란 막대 */
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1;
+  color: #fff;
+}
+
+.logo .mark {
+  display: flex;
+  gap: 4px;
+}
+
+.logo .mark span {
+  width: 9px;
+  height: 22px;
+  background: #fff;
+  transition: background-color .6s ease-in-out;
+}
+
+.logo .mark span+span {
+  background: var(--point);
+}

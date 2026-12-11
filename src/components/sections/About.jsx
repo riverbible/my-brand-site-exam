@@ -1,20 +1,20 @@
 import React, { useEffect, useState } from 'react'
 import './About.css'
 import { useTranslation } from 'react-i18next'
-import SectionTitle from '../common/SectionTitle'
+import SectionTitle from '../../components/common/SectionTitle'
 import useInView from '../../hooks/useInView'
-
 const GAP = 400
 
 const CountUp = ({ end, start, delay }) => {
-  const [count, setCount] = useState(0);
+  const [count, setCount] = useState(0)
+
 
   useEffect(() => {
-    if (!start) return;
+    if (!start) return
 
-    const steps = 50;
-    const duration = 1500;
-    let step = 0;
+    const steps = 50
+    const duration = 1500
+    let step = 0
     let timer;
 
     const wait = setTimeout(() => {
@@ -29,17 +29,19 @@ const CountUp = ({ end, start, delay }) => {
       clearTimeout(wait)
       clearInterval(timer)
     }
+
   }, [start, end, delay])
 
   return <strong>{count.toLocaleString()}</strong>
 }
 
 const About = () => {
-  const { t } = useTranslation();
-  const desc = t("about.desc", { returnObjects: true })
-  const stats = t("about.stats", { returnObjects: true })
+  const { t } = useTranslation()
 
-  const [statsRef, inView] = useInView(0.5);
+  const desc = t('about.desc', { returnObjects: true })
+  const stats = t('about.stats', { returnObjects: true })
+  const title = t('about.title', { returnObjects: true })
+  const [statsRef, inView] = useInView(0.5)
   return (
     <section className='section about' id='about'>
       <div className="inner">
@@ -47,8 +49,9 @@ const About = () => {
           <div>
             <SectionTitle
               eyebrow="ABOUT US"
-              title={t("about.title")}
-              linkText={t("about.button")} />
+              title={title}
+              linkText={t('about.button')}
+            />
           </div>
           <div className="desc">
             {desc.map((line) => (
@@ -56,12 +59,12 @@ const About = () => {
             ))}
           </div>
         </div>
-        <ul className={inView ? "stats in-view" : "stats"} ref={statsRef}>
+        <ul className={inView ? 'stats in-view' : 'stats'} ref={statsRef} >
           {stats.map((item, index) => (
-            <li key={index} className='reveal' style={{ '--delay': `${index * GAP}ms` }} >
-              <CountUp end={item.num} start={true} delay={index * GAP} />
-              <span>{item.unit}</span>
-              <span>{item.label}</span>
+            <li key={item.label} className='reveal' style={{ '--delay': `${index * GAP}ms` }}>
+              <CountUp end={item.num} start={inView} delay={index * GAP} />
+              <span className='unit'>{item.unit}</span>
+              <div className='label'>{item.label}</div>
             </li>
           ))}
         </ul>
