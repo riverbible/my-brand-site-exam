@@ -1,21 +1,20 @@
 import React from 'react'
 import Button from './Button'
 
-const SectionTitle = ({ eyebrow, title, linkText }) => {
+const SectionTitle = ({ eyebrow, title, linkText, linkClass }) => {
+  const lines = Array.isArray(title) ? title : [title]
   return (
     <div className='section-title'>
       <div>
         <p className="eyebrow">{eyebrow}</p>
         <h2>
-          {Array.isArray(title)
-            ? title.map((line, i) => (
-              <span key={i} style={{ display: 'block' }}>
-                {line}
-              </span>
-            ))
-            : title}
+          {lines.map((line, i) => (
+            <span key={i} style={{ display: 'block' }}>
+              {line}
+            </span>
+          ))}
         </h2>
-        {linkText && <Button children={linkText} className={linkText} />}
+        {linkText && <Button children={linkText} className={linkClass} />}
       </div>
     </div>
   )
