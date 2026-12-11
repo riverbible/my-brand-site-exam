@@ -6,7 +6,7 @@ const SectionTitle = ({ eyebrow, title, linkText }) => {
       <div>
         <p className="eyebrow">{eyebrow}</p>
         <h2>{title}</h2>
-        {linkText && <a href='#'>{linkText} →</a>}
+        {linkText && <a href='#' className='btn'>{linkText}</a>}
       </div>
     </div>
   )

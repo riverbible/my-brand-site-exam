@@ -152,3 +152,75 @@ html.lang-fade .footer {
   opacity: 1;
   transform: translateY(0);
 }
+
+/* 섹션 제목 (SectionTitle 컴포넌트) */
+.section-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 60px;
+}
+
+.section-title .eyebrow {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  color: #555;
+}
+
+.section-title h2 {
+  font-size: 48px;
+}
+
+.btn {
+  position: relative;
+  isolation: isolate;
+  /* ::before(z-index:-1)를 버튼 안에만 깔리게 */
+  overflow: hidden;
+  /* 버튼 밖으로 나간 원은 잘라냄 */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 44px;
+  border: 1px solid currentColor;
+  border-radius: 56px;
+  color: inherit;
+  transition: color 0.4s, border-color 0.4s;
+}
+
+/* 퍼지는 원 : 처음엔 크기 0 */
+.btn::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  left: var(--x, 0%);
+  top: var(--y, 0%);
+  /* 마우스 위치 (없으면 가운데) */
+  width: 250%;
+  aspect-ratio: 1;
+  /* 버튼 폭의 2.5배 정사각형 → 둥글게 */
+  border-radius: 50%;
+  background: #111;
+  transform: translate(-50%, -50%) scale(0);
+  transition: transform 0.5s ease;
+}
+
+.btn:hover {
+  color: #fff;
+  border-color: #111;
+}
+
+.btn:hover::before {
+  transform: translate(-50%, -50%) scale(1);
+}
+
+/* 어두운 배경용 : 흰 테두리 → 흰 원, 글자는 검정 */
+.btn.white::before {
+  background: #fff;
+}
+
+.btn.white:hover {
+  color: #111;
+  border-color: #fff;
+}

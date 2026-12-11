@@ -47,7 +47,8 @@ const About = () => {
           <div>
             <SectionTitle
               eyebrow="ABOUT US"
-              title={t("about.title")} />
+              title={t("about.title")}
+              linkText={t("about.button")} />
           </div>
           <div className="desc">
             {desc.map((line) => (
