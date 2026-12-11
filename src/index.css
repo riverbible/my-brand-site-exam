@@ -87,7 +87,6 @@ html.lang-fade .footer {
 .in-view .reveal {
   opacity: 1;
   transform: translateY(0);
-
 }
 
 /* 섹션 제목 (SectionTitle 컴포넌트) */
