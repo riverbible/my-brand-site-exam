@@ -1,0 +1,57 @@
+.recruit {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-image: url(/images/cta-bg.png);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  color: #fff;
+  text-align: center;
+  height: 460px;
+  padding: 48px 24px;
+  overflow: hidden;
+}
+
+/* 배경 사진 위 텍스트 가독성을 높이는 어두운 오버레이 */
+.recruit::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  pointer-events: none;
+}
+
+.recruit>.inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.recruit h2 {
+  margin-bottom: 14px;
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.recruit p {
+  margin-bottom: 28px;
+  font-size: 16px;
+  line-height: 1.6;
+  opacity: 0.92;
+}
+
+.recruit .buttons {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
