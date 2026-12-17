@@ -16,19 +16,18 @@ const Footer = () => {
     const header = document.querySelector('header')
     const headerH = header ? header.offsetHeight : 0
 
-    // console.log(headerH);
     const onScroll = () => {
       const hero = document.querySelector('.hero')
       const heroBottom = hero ? hero.offsetHeight - headerH : 0
+      const isAtTop = window.scrollY <= 10
 
-      setShowTop(window.scrollY > heroBottom)
+      setShowTop(!isAtTop && window.scrollY > heroBottom)
     }
 
     onScroll()
     window.addEventListener('scroll', onScroll)
 
     return () => window.removeEventListener('scroll', onScroll)
-
   }, [])
 
   const scrollTop = (e) => {
@@ -81,7 +80,11 @@ const Footer = () => {
           {t('footer.copy')}
         </p>
       </div>
-      <a href="#top" className={showTop ? 'top-btn show' : 'top-btn'}>
+      <a
+        href="#top"
+        onClick={scrollTop}
+        className={showTop ? 'top-btn show' : 'top-btn'}
+      >
         TOP
       </a>
     </footer>

@@ -107,4 +107,14 @@
   z-index: 10;
   right: 40px;
   bottom: 40px;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.top-btn.show {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
 }
