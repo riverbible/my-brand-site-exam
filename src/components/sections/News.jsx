@@ -3,6 +3,7 @@ import './News.css'
 import { useTranslation } from 'react-i18next'
 import useLoopSlider from '../../hooks/useLoopSlider'
 import SectionTitle from '../common/SectionTitle'
+
 const news = [
   { type: 'press', img: '/images/news-1.png' },
   { type: 'video', img: '/images/news-2.png' },
@@ -13,6 +14,7 @@ const news = [
   { type: 'press', img: '/images/news-1.png' },
   { type: 'video', img: '/images/news-2.png' },
 ]
+
 const track = [...news, ...news]
 const News = () => {
   const { t } = useTranslation()

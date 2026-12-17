@@ -84,8 +84,13 @@
   color: #1a1a1a;
 }
 
-.header.scrolled .logo .mark span:first-child {
-  background-color: #1a1a1a;
+.header .logo-img {
+  transition: filter 0.35s ease-in-out, opacity 0.35s ease-in-out;
+}
+
+/* 스크롤을 내려 흰 헤더가 되었을 때 로고를 검정으로 전환 */
+.header.scrolled .logo-img {
+  filter: brightness(0);
 }
 
 .header.scrolled .inner {
