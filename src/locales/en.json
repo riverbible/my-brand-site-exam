@@ -9,161 +9,168 @@
     "menus": [
       "About",
       "Business",
-      "Sustainability",
+      "Safety",
       "Projects",
-      "Contact",
+      "Careers & Contact",
       "Newsroom"
     ]
   },
   "hero": {
     "slides": [
       {
-        "eyebrow": "VISION 2030",
+        "eyebrow": "SINCE 1954",
         "title": [
-          "Building trust through technology,",
-          "setting tomorrow's standard"
+          "70 Years With Our Customers,",
+          "A New Standard in Liner Shipping"
         ],
-        "desc": "From materials to finished products, HANGYEOL builds a solid foundation for industry."
+        "desc": "A leading liner carrier delivering top-tier service"
       },
       {
         "eyebrow": "GLOBAL NETWORK",
         "title": [
-          "Across 14 countries,",
-          "one promise of quality"
+          "Beyond Asia to the World,",
+          "A Seamless Maritime Logistics Network"
         ],
-        "desc": "Wherever we make it, the HANGYEOL standard stays the same."
+        "desc": "A dense global liner network connecting key hub ports"
       },
       {
-        "eyebrow": "SUSTAINABILITY",
+        "eyebrow": "SAFE & GREEN",
         "title": [
-          "Choosing the right path,",
-          "building a better future"
+          "Safe Operations & Eco-Friendly Management,",
+          "Sailing Toward a Sustainable Tomorrow"
         ],
-        "desc": "Putting the environment and safety first is the HANGYEOL way."
+        "desc": "A trusted ocean transport partner putting punctuality and safety first"
       }
     ]
   },
   "about": {
-    "title": "A standard in manufacturing and technology since 1998",
-    "button": "Our History →",
+    "title": [
+      "Continuing Since 1954,",
+      "The Standard in Liner Logistics"
+    ],
+    "button": "View History →",
     "desc": [
-      "Starting with automotive parts machining, HANGYEOL has grown into materials, mobility, energy and digital businesses.",
-      "No matter how much we grow, our first principle stays the same: the promised quality, on the promised date."
+      "Since its founding in 1954 with the launch of Korea-Japan liner container service, KMTC has built a maritime logistics network connecting major routes across Korea, Japan, China, and Southeast Asia.",
+      "Even amid shifting global marine environments, we connect our customers' businesses with punctuality and safety as our top values."
     ],
     "stats": [
       {
-        "num": 28,
+        "num": 72,
         "unit": "yrs",
         "label": "In business"
       },
       {
-        "num": 1200,
+        "num": 745,
         "unit": "",
         "label": "Employees"
       },
       {
-        "num": 14,
-        "unit": "",
-        "label": "Countries"
+        "num": 65,
+        "unit": "vessels",
+        "label": "Operating fleet"
       },
       {
-        "num": 340,
-        "unit": "B KRW",
+        "num": 30977,
+        "unit": "100M KRW",
         "label": "Annual revenue"
       }
     ]
   },
   "business": {
     "title": "Our Business",
-    "link": "View key projects →",
+    "link": "View all business →",
     "items": [
       {
-        "name": "Materials",
-        "desc": "We compound our own rubber and plastic materials to set the base quality of every part."
+        "name": "Fleet & Service",
+        "desc": "Smart ocean transport powered by modern eco-friendly container vessels and digital logistics systems"
       },
       {
-        "name": "Components",
-        "desc": "We supply automotive sealing and anti-vibration parts to carmakers at home and abroad."
+        "name": "Port Logistics",
+        "desc": "Reliable cargo transport based on domestic and overseas terminal integration and accurate schedules"
       },
       {
-        "name": "General Trading",
-        "desc": "Our network across 14 countries reliably connects raw materials and finished goods."
+        "name": "Northeast Asia Liner",
+        "desc": "High-frequency liner service tightly linking major ports in Korea, Japan, and China"
       },
       {
-        "name": "Sports Fashion",
-        "desc": "We work with global brands on footwear and apparel, from planning to production."
+        "name": "Southeast Asia Routes",
+        "desc": "An optimal logistics network connecting fast-growing Southeast Asian markets such as Vietnam, Thailand, and Indonesia"
       },
       {
-        "name": "Chemical",
-        "desc": "We prepare for the next industry with eco-friendly materials and fine chemicals."
+        "name": "Southwest Asia & Middle East",
+        "desc": "Reliable and rapid long-haul transport to key hub ports in India, Pakistan, and the Middle East"
       }
     ]
   },
   "sustain": {
-    "title": "The right path over the easy one: our pursuit of a better future continues",
+    "title": [
+      "With Unwavering Safe Operations,",
+      "We Build Routes You Can Trust"
+    ],
     "items": [
-      "Social Contribution",
-      "Environment",
-      "Health & Safety",
-      "Ethics",
-      "Shared Growth",
-      "Talent Development"
+      "Port Safety",
+      "Safety Management",
+      "Field Safety",
+      "Eco-Friendly Vessels",
+      "Future Logistics",
+      "Shared Growth"
     ],
     "goTo": "Go to slide {{num}}"
   },
   "projects": {
     "title": "Key Projects",
-    "link": "View key projects",
+    "link": "View all projects →",
     "button": "Learn more →",
     "items": [
       {
-        "name": "North America Plant 2",
-        "meta": "Overseas · 2026",
-        "title": "Faster, closer to our customers",
-        "desc": "Our second production base for the North American market. Local production cut lead times in half."
+        "name": "Container Fleet Expansion",
+        "meta": "Asia · 2026",
+        "title": "Expanded Asian Routes",
+        "desc": "Expanding regular container routes linking Korea, Japan, China, and Southeast Asia to strengthen logistics connectivity between key hubs."
       },
       {
-        "name": "Smart Factory Transition",
-        "meta": "Korea · 2025",
-        "title": "A factory run on data",
-        "desc": "Real-time monitoring on every line at Changwon Plant 1 cut the defect rate by 30%."
+        "name": "Terminal & Logistics Integration",
+        "meta": "Korea · China · SE Asia · 2026",
+        "title": "Logistics Widening Hub Connections",
+        "desc": "Connecting major Asian ports with inland logistics flows so our customers' supply chains run without interruption."
       }
     ]
   },
   "recruit": {
     "title": "We're looking for people and partners to grow with",
-    "desc": "Find job openings and business inquiries right below.",
+    "desc": "Find job openings and business partnership inquiries right below.",
     "careers": "Careers →",
     "contact": "Business Inquiry →"
   },
   "news": {
     "title": "Newsroom",
-    "link": "View all",
+    "link": "View all news →",
     "types": {
-      "press": "Press Release",
-      "video": "Videos",
-      "magazine": "Magazine"
+      "press": "Route Notice",
+      "video": "Sailing Schedule",
+      "magazine": "Magazine",
+      "report": "Logistics Report",
+      "notice": "Customer Notice"
     }
   },
   "footer": {
     "menus": [
       "About",
       "Business",
-      "History",
-      "Sustainability",
+      "Safety",
       "Projects",
-      "Newsroom",
-      "Contact"
+      "Careers & Contact",
+      "Newsroom"
     ],
     "familySites": [
-      "HANGYEOL Materials",
-      "HANGYEOL Mobility",
-      "HANGYEOL Energy",
-      "HANGYEOL Digital"
+      "KMTC Logistics",
+      "KMTC Terminal",
+      "Koryo Total Transport",
+      "KMTC Global"
     ],
-    "address": "12F HANGYEOL Tower, 00 Sejong-daero, Jung-gu, Seoul · CEO Kim Hangyeol · Business Reg. No. 000-00-00000",
+    "address": "100 Sejong-daero, Jung-gu, Seoul (Sample Address) · CEO Kim Gasang (Sample) · Business Reg. No. 000-00-00000",
     "privacy": "Privacy Policy",
     "terms": "Terms of Use",
-    "copy": "© 2026 HANGYEOL. All rights reserved. (Fictional company for class)"
+    "copy": "COPYRIGHT © 2026 KMTC SAMPLE PROJECT. FOR EDUCATIONAL PURPOSE ONLY."
   }
 }
