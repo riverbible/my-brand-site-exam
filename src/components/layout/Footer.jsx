@@ -70,7 +70,7 @@ const Footer = () => {
           <address>
             {t('footer.address')}
             <br />
-            T. 02-000-0000 · E. contact@hangyeol.co.kr
+            {t('footer.tel')} · {t('footer.email')}
           </address>
           <div className="policy">
             <a href="#" className='strong'>{t('footer.privacy')}</a>
