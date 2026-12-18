@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react'
-import './Sustainabilty.css'
+import './Sustainability.css'
 import { useTranslation } from 'react-i18next'
 import SectionTitle from '../common/SectionTitle'
 import useLoopSlider from '../../hooks/useLoopSlider'
