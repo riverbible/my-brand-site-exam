@@ -38,7 +38,14 @@
 }
 
 .footer .family button .arrow {
-  transition: transform 0.3s;
+  display: inline-block;
+  width: 0;
+  height: 0;
+  margin-left: 8px;
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-top: 6px solid currentColor;
+  transition: transform 0.25s ease;
 }
 
 .footer .family.open button .arrow {
@@ -104,17 +111,38 @@
 
 .top-btn {
   position: fixed;
-  z-index: 10;
-  right: 40px;
-  bottom: 40px;
+  z-index: 20;
+  right: 36px;
+  bottom: 36px;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background-color: #161616;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-  transition: opacity 0.3s ease, visibility 0.3s ease;
+  transform: translateY(8px);
+  transition: opacity 0.25s ease, visibility 0.25s ease, transform 0.25s ease, background-color 0.25s ease;
 }
 
 .top-btn.show {
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
+  transform: translateY(0);
+}
+
+.top-btn:hover {
+  background-color: #000;
+  transform: translateY(-3px);
 }

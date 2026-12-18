@@ -8,6 +8,39 @@
   margin-right: calc((100% - 100vw) / 2);
 }
 
+.news .arrows {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.news .arrows button {
+  width: 44px;
+  height: 44px;
+  border: 1px solid #d4d4d4;
+  border-radius: 50%;
+  background-color: #fff;
+  color: #1a1a1a;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.2s ease;
+}
+
+.news .arrows button:hover {
+  background-color: #161616;
+  border-color: #161616;
+  color: #fff;
+}
+
+.news .arrows button:active {
+  transform: scale(0.95);
+}
+
 .news .cards {
   display: flex;
   width: calc(min(100vw, var(--inner)) - 40px);
