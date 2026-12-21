@@ -44,6 +44,19 @@ const Header = () => {
 
   }, [])
 
+  const langButtons = (
+    <div className="lang">
+      <button type='button'
+        className={i18n.language == 'ko' ? 'active' : ''}
+        onClick={() => changeLang('ko')}
+      >KOR</button>
+      <button type='button'
+        className={i18n.language == 'en' ? 'active' : ''}
+        onClick={() => changeLang('en')}
+      >ENG</button>
+    </div>
+  )
+
   return (
     <header
       className={isScrolled ? 'header scrolled' : 'header'}
@@ -61,16 +74,7 @@ const Header = () => {
             ))}
           </ul>
         </nav>
-        <div className="lang">
-          <button type='button'
-            className={i18n.language == 'ko' ? 'active' : ''}
-            onClick={() => changeLang('ko')}
-          >KOR</button>
-          <button type='button'
-            className={i18n.language == 'en' ? 'active' : ''}
-            onClick={() => changeLang('en')}
-          >ENG</button>
-        </div>
+        {langButtons}
       </div>
     </header>
   )
