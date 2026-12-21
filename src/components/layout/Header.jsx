@@ -114,13 +114,14 @@ const Header = () => {
           <button
             type='button'
             className={isOpen ? 'menu-btn open' : 'menu-btn'}
+            aria-label={isOpen ? '메뉴 닫기' : '메뉴 열기'}
             onClick={() => setIsOpen(!isOpen)}>
             <span />
             <span />
           </button>
         </div>
       </header>
-      <div className="m-menu">
+      <div className={isOpen ? "m-menu open" : "m-menu"}>
         <ul className="m-gnb">
           {menus.map((menu, index) => (
             <li key={menuIds[index]} style={{ '--i': index }} >
@@ -134,7 +135,7 @@ const Header = () => {
         <div className="m-bottom">
           {langButtons}
           <small>
-            2026 HANGYEOL
+            2026 KMTC
           </small>
         </div>
       </div>
