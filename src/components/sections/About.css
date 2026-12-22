@@ -82,8 +82,13 @@
     margin-bottom: 32px;
   }
 
+  .about .btn {
+    order: 1;
+    margin-top: 32px;
+  }
+
   .about .stats {
-    grid-template-columns: repeat(2,1fr);
+    grid-template-columns: repeat(2, 1fr);
     gap: 32px 16px;
   }
 

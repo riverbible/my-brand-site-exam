@@ -83,8 +83,14 @@
   position: relative;
   width: 10px;
   height: 10px;
+  padding: 0;
   border-radius: 50%;
   border: none;
+  background-color: #555;
+  cursor: pointer;
+}
+
+.sustain .pagenation .dot.active {
   background-color: #555;
 }
 
@@ -92,13 +98,45 @@
   content: "";
   position: absolute;
   inset: -12px;
-  border: 3px solid #555;
   border-radius: 50%;
+  padding: 3px;
+  /* 3px보다 살짝 얇게 해서 답답함 줄임 */
+  background: conic-gradient(from 0deg,
+      rgba(85, 85, 85, 0.58) var(--progress, 0deg),
+      rgba(85, 85, 85, 0) var(--progress, 0deg));
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  animation: sustainRingSpin var(--ring-duration, 3200ms) linear forwards;
+}
+
+.sustain .pagenation .dot.active.paused::after {
+  animation-play-state: paused;
+}
+
+@keyframes sustainRingSpin {
+  from {
+    --progress: 0deg;
+  }
+
+  to {
+    --progress: 360deg;
+  }
+}
+
+@property --progress {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
 }
 
 .sustain .pagenation .pause {
   border: none;
   background: none;
   font-size: 11px;
-  color: #555
+  color: #555;
+  cursor: pointer;
 }
