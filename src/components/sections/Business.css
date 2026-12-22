@@ -48,3 +48,48 @@
   opacity: 1;
   transition-delay: .2s;
 }
+
+@media (max-width:1440px) {
+  .business .cards {
+    height: 420px;
+  }
+
+  .business .section-title h2 {
+    margin-bottom: 20px;
+
+  }
+
+  .business .cards .text {
+    left: 16px;
+    right: 16px;
+    bottom: 20px;
+  }
+
+  .business .cards li.active .text {
+    left: 24px;
+    bottom: 28px;
+  }
+
+  .business .cards .desc {
+    white-space: normal;
+    word-break: keep-all;
+    font-size: 14px;
+  }
+
+  .business .cards li.active .desc {
+    max-height: 60px;
+  }
+
+  .business .cards .text h3 {
+    /* overflow: hidden;
+        text-overflow: ellipsis; */
+    font-size: clamp(16px, 1.9vw, 26px);
+    white-space: nowrap;
+  }
+}
+
+@media (max-width:1024px) {
+  .business .cards {
+    flex-direction: column;
+  }
+}

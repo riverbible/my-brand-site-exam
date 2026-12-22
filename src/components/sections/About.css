@@ -39,3 +39,59 @@
 .about .stats .label {
   color: #6b6b6b;
 }
+
+@media (max-width:1024px) {
+  .about .top {
+    gap: 10px;
+  }
+
+  .about .top>* {
+    flex: 1;
+  }
+
+  .about .desc {
+    max-width: none;
+  }
+
+  .about .stats strong {
+    font-size: 44px;
+  }
+
+  .about .stats li {
+    padding-top: 20px;
+  }
+}
+
+@media (max-width:767px) {
+  .about .top {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .about .section-title,
+  .about .section-title>div,
+  .about .top>div:first-child {
+    display: contents;
+  }
+
+  .about .desc {
+    padding: 0;
+  }
+
+  .about .section-title h2 {
+    margin-bottom: 32px;
+  }
+
+  .about .stats {
+    grid-template-columns: repeat(2,1fr);
+    gap: 32px 16px;
+  }
+
+  .about .stats li {
+    padding-top: 16px;
+  }
+
+  .about .stats .unit {
+    font-size: 15px;
+  }
+}

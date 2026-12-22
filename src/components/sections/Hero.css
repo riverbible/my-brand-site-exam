@@ -42,6 +42,16 @@
   animation: heroUp 0.8s both;
 }
 
+.hero .eyebrow {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 4px;
+}
+
+.hero p:last-of-type {
+  font-size: 22px;
+}
+
 @keyframes heroUp {
   from {
     opacity: 0;
@@ -120,11 +130,72 @@
 .hero .buttons button:hover {
   border: 1px solid #fff;
   color: #fff;
-
 }
 
 .hero .scroll {
   margin-left: auto;
   font-size: 13px;
   font-weight: 700;
+}
+
+@media (max-width:1024px) {
+  .hero {
+    height: 720px;
+  }
+
+  .hero h1 {
+    font-size: 44px;
+    margin: 19px 0 29px;
+  }
+
+  .hero p:last-of-type {
+    font-size: 17px;
+  }
+
+  .hero .count strong {
+    font-size: 22px;
+  }
+
+  .hero .controls {
+    gap: 10px;
+  }
+
+  .hero .bar {
+    width: 200px;
+  }
+
+  .hero .buttons {
+    gap: 10px;
+  }
+
+  .hero .scroll {
+    display: none;
+  }
+}
+
+@media (max-width:767px) {
+
+  .hero .buttons button:nth-child(2),
+  .hero .buttons button:nth-child(3) {
+    display: none;
+  }
+
+  .hero .buttons {
+    margin-left: auto;
+  }
+
+  .hero .count strong {
+    font-size: 18px;
+  }
+
+  .hero .bar {
+    width: 120px;
+    margin-left: 10px;
+  }
+
+  .hero .buttons button {
+    width: 32px;
+    height: 32px;
+    font-size: 10px;
+  }
 }

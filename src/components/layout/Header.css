@@ -105,7 +105,6 @@
 }
 
 @media (max-width:1660px) {
-
   .header.scrolled .inner,
   .header .inner {
     padding: 0 20px;
@@ -249,7 +248,7 @@
   }
 }
 
-@media (max-width:768px) {
+@media (max-width:767px) {
   .header.scrolled .inner {
     height: 60px;
   }
