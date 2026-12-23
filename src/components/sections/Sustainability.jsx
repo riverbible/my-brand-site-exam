@@ -67,8 +67,8 @@ const Sustainability = () => {
                 <li key={index}
                   className={isCenter ? 'active' : ''}
                   style={{
-                    transform: `translate(${offset * SLIDE_W}px, ${isCenter ? 0 : 80}px)`,
-                    transition: Math.abs(offset) > 2 ? 'none' : undefined
+                    transform: `translate(calc(${offset} * var(--slide-w)), ${isCenter ? '0px' : 'var(--slide-y)'})`,
+                    transition: Math.abs(offset) > 2 ? 'none' : undefined,
                   }}
 
                 >
@@ -81,51 +81,53 @@ const Sustainability = () => {
               )
             })}
           </ul>
-          <button
-            type='button'
-            className='nav prev'
-            onClick={goPrev}
-            aria-label={t('common.prev')}
-          >←</button>
-          <button
-            type='button'
-            onClick={goNext}
-            className='nav next'
-            aria-label={t('common.next')}
-          >→</button>
-          <div
-            className="pagenation"
-            style={{
-              '--sustain-delay': `${DELAY}ms`,
-              '--ring-duration': `${Math.round(DELAY * 0.9)}ms`, // 예: 4000ms -> 3200ms
-            }}
-          >
-            {slides.map((_, index) => {
-              const isActive = index === current % slides.length
-              return (
-                <button
-                  key={isActive ? `${index}-${current}` : index}
-                  className={[
-                    'dot',
-                    isActive ? 'active' : '',
-                    isActive && !isPlaying ? 'paused' : '',
-                  ]
-                    .filter(Boolean)
-                    .join(' ')}
-                  type="button"
-                  onClick={() => goTo(index)}
-                  aria-label={t('sustain.goTo', { num: index + 1 })}
-                />
-              )
-            })}
+          <div className='nav-wrap'>
             <button
-              type="button"
-              className="pause"
-              aria-label={isPlaying ? t('common.pause') : t('common.play')}
-              onClick={() => setIsPlaying((prev) => !prev)}
+              type='button'
+              className='nav prev'
+              onClick={goPrev}
+              aria-label={t('common.prev')}
+            >←</button>
+            <button
+              type='button'
+              onClick={goNext}
+              className='nav next'
+              aria-label={t('common.next')}
+            >→</button>
+            <div
+              className="pagenation"
+              style={{
+                '--sustain-delay': `${DELAY}ms`,
+                '--ring-duration': `${Math.round(DELAY * 0.9)}ms`, // 예: 4000ms -> 3200ms
+              }}
             >
-              {isPlaying ? '❚❚' : '▶'}
-            </button>
+              {slides.map((_, index) => {
+                const isActive = index === current % slides.length
+                return (
+                  <button
+                    key={isActive ? `${index}-${current}` : index}
+                    className={[
+                      'dot',
+                      isActive ? 'active' : '',
+                      isActive && !isPlaying ? 'paused' : '',
+                    ]
+                      .filter(Boolean)
+                      .join(' ')}
+                    type="button"
+                    onClick={() => goTo(index)}
+                    aria-label={t('sustain.goTo', { num: index + 1 })}
+                  />
+                )
+              })}
+              <button
+                type="button"
+                className="pause"
+                aria-label={isPlaying ? t('common.pause') : t('common.play')}
+                onClick={() => setIsPlaying((prev) => !prev)}
+              >
+                {isPlaying ? '❚❚' : '▶'}
+              </button>
+            </div>
           </div>
         </div>
       </div>
