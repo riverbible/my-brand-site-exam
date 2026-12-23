@@ -158,7 +158,8 @@
 
 @media (max-width: 1024px) {
   .sustain {
-    --slide-w: 360px; /* 중앙 카드와 양옆 카드가 덜 겹치도록 간격 확보 */
+    --slide-w: 360px;
+    /* 중앙 카드와 양옆 카드가 덜 겹치도록 간격 확보 */
     --slide-y: 36px;
   }
 
@@ -229,8 +230,8 @@
 
 @media (max-width: 767px) {
   .sustain {
-    --slide-w: 100vw;
-    --slide-y: 24px;
+    --slide-w: 267px;
+    --slide-y: 25px;
   }
 
   .sustain .slider li {
@@ -239,10 +240,29 @@
     margin-left: calc(min(100vw - 48px, 360px) / -2);
   }
 
-  /* 모바일에서는 양옆 카드가 화면에 끼어들어 겹치지 않게 숨김 */
+  .sustain .slider li img {
+    height: 230px;
+  }
+
   .sustain .slider li:not(.active) {
     opacity: 0;
     pointer-events: none;
+  }
+
+  .sustain .slider li:not(.active) img {
+    height: 180px;
+  }
+
+  .sustain .slider li .label {
+    width: 96px;
+    height: 96px;
+    font-size: 15px;
+  }
+
+  .sustain .slider li .label .arrow {
+    position: absolute;
+    right: 5px;
+    top: 5px;
   }
 
   .sustain .slider .nav {
@@ -252,18 +272,15 @@
     width: 36px;
     height: 36px;
     font-size: 15px;
+    border: 1px solid #ddd;
     box-shadow: none;
   }
 
-  .sustain .slider .nav.prev{
+  .sustain .slider .nav.prev {
     left: 0;
   }
 
   .sustain .slider .nav.next {
     right: 0;
-  }
-
-  .sustain .nav-wrap {
-    display: flex;
   }
 }
