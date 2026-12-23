@@ -234,6 +234,11 @@
     --slide-y: 25px;
   }
 
+  .sustain .slider {
+    height: 295px;
+    /* 430px 상속 해제 → 이미지 아래로 딱 붙임 */
+  }
+
   .sustain .slider li {
     width: calc(100vw - 48px);
     max-width: 360px;
@@ -241,7 +246,7 @@
   }
 
   .sustain .slider li img {
-    height: 230px;
+    height: 220px;
   }
 
   .sustain .slider li:not(.active) {
@@ -261,8 +266,14 @@
 
   .sustain .slider li .label .arrow {
     position: absolute;
-    right: 5px;
-    top: 5px;
+    right: 8px;
+    top: 8px;
+  }
+
+  .sustain .pagenation {
+    top: auto;
+    bottom: 3px;
+    gap: 16px;
   }
 
   .sustain .slider .nav {
