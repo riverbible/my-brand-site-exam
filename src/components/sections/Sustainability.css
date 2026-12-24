@@ -1,44 +1,40 @@
+/* ==========================================================================
+   Sustainability Section
+   ========================================================================== */
 .sustain {
-  overflow-x: hidden;
   --slide-w: 675px;
   --slide-y: 80px;
+  overflow-x: hidden;
 }
 
+/* Slider */
 .sustain .slider {
   position: relative;
   height: 510px;
-}
-
-.sustain .slider {
   touch-action: pan-y pinch-zoom;
   user-select: none;
-  cursor: grab;
+  cursor: auto;
 }
 
-.sustain .slider.is-dragging {
-  cursor: grabbing;
-}
-
-.sustain .slider li img,
-.sustain .slider li .label {
-  -webkit-user-drag: none;
-}
-
-.sustain .slider li {
-  z-index: 1;
-}
-
-.sustain .slider li.active {
-  z-index: 3;
+.sustain .slider .slides {
+  position: relative;
+  width: 100%;
+  height: 100%;
 }
 
 .sustain .slider li {
   position: absolute;
   top: 0;
   left: 50%;
+  z-index: 1;
   width: 600px;
   margin-left: -300px;
-  transition: transform .6s, opacity 0.6s;
+  cursor: auto;
+  transition: transform 0.6s, opacity 0.6s;
+}
+
+.sustain .slider li.active {
+  z-index: 3;
 }
 
 .sustain .slider li img {
@@ -46,21 +42,25 @@
   height: 368px;
   object-fit: cover;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+  cursor: auto;
+  -webkit-user-drag: none;
 }
 
 .sustain .slider li .label {
   position: absolute;
-  width: 180px;
-  height: 180px;
-  background-color: #0a7cff;
+  top: 0;
+  right: -40px;
   display: flex;
   justify-content: center;
   align-items: center;
+  width: 180px;
+  height: 180px;
+  background-color: #0a7cff;
   color: #fff;
-  top: 0;
-  right: -40px;
   opacity: 0;
-  transition: opacity .4s;
+  cursor: pointer;
+  transition: opacity 0.4s;
+  -webkit-user-drag: none;
 }
 
 .sustain .slider li .label .arrow {
@@ -72,20 +72,27 @@
 
 .sustain .slider li.active .label {
   opacity: 1;
-  transition-delay: .3s;
+  transition-delay: 0.3s;
 }
 
+/* Drag State */
+.sustain .slider.is-dragging,
+.sustain .slider.is-dragging * {
+  cursor: grabbing !important;
+}
+
+/* Navigation Arrows */
 .sustain .slider .nav {
   position: absolute;
   top: 232px;
+  z-index: 5;
   width: 70px;
   height: 70px;
+  border: none;
   border-radius: 50%;
   background-color: #fff;
-  border: none;
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
   font-size: 22px;
-  z-index: 5;
   pointer-events: auto;
 }
 
@@ -97,14 +104,15 @@
   right: calc(50% - 380px);
 }
 
+/* Pagination */
 .sustain .pagenation {
   position: absolute;
   top: 480px;
   right: calc(50% - 300px);
-  display: flex;
-  gap: 32px;
-  align-items: center;
   z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 32px;
 }
 
 .sustain .pagenation .dot {
@@ -112,8 +120,8 @@
   width: 10px;
   height: 10px;
   padding: 0;
-  border-radius: 50%;
   border: none;
+  border-radius: 50%;
   background-color: #555;
   cursor: pointer;
 }
@@ -126,11 +134,13 @@
   content: "";
   position: absolute;
   inset: -12px;
-  border-radius: 50%;
   padding: 3px;
-  background: conic-gradient(from 0deg,
-      rgba(85, 85, 85, 0.58) var(--progress, 0deg),
-      rgba(85, 85, 85, 0) var(--progress, 0deg));
+  border-radius: 50%;
+  background: conic-gradient(
+    from 0deg,
+    rgba(85, 85, 85, 0.58) var(--progress, 0deg),
+    rgba(85, 85, 85, 0) var(--progress, 0deg)
+  );
   -webkit-mask:
     linear-gradient(#fff 0 0) content-box,
     linear-gradient(#fff 0 0);
@@ -147,6 +157,29 @@
   animation-play-state: paused;
 }
 
+.sustain .pagenation .pause {
+  border: none;
+  background: none;
+  color: #555;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.sustain .slider .nav-wrap,
+.sustain .slider .nav,
+.sustain .slider .pagenation,
+.sustain .slider .pagenation .dot,
+.sustain .slider .pagenation .pause {
+  cursor: pointer;
+}
+
+/* Animations */
+@property --progress {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
 @keyframes sustainRingSpin {
   from {
     --progress: 0deg;
@@ -157,24 +190,12 @@
   }
 }
 
-@property --progress {
-  syntax: "<angle>";
-  inherits: false;
-  initial-value: 0deg;
-}
-
-.sustain .pagenation .pause {
-  border: none;
-  background: none;
-  font-size: 11px;
-  color: #555;
-  cursor: pointer;
-}
-
+/* ==========================================================================
+   Responsive: <= 1024px
+   ========================================================================== */
 @media (max-width: 1024px) {
   .sustain {
     --slide-w: 360px;
-    /* 중앙 카드와 양옆 카드가 덜 겹치도록 간격 확보 */
     --slide-y: 36px;
   }
 
@@ -189,10 +210,10 @@
   }
 
   .sustain .slider li:not(.active) {
+    z-index: 1;
     width: 240px;
     margin-left: -120px;
     opacity: 0.55;
-    z-index: 1;
   }
 
   .sustain .slider li img {
@@ -212,6 +233,14 @@
     font-size: 16px;
   }
 
+  .sustain .slider .nav {
+    top: 50%;
+    width: 56px;
+    height: 56px;
+    font-size: 18px;
+    transform: translateY(-70%);
+  }
+
   .sustain .slider .nav.prev {
     left: 12px;
   }
@@ -222,27 +251,22 @@
 
   .sustain .pagenation {
     top: auto;
-    bottom: 0;
     right: auto;
+    bottom: 0;
     left: 50%;
-    transform: translateX(-50%);
     gap: 20px;
+    transform: translateX(-50%);
   }
 
   .sustain .pagenation .dot.active::after {
     inset: -8px;
     padding: 2px;
   }
-
-  .sustain .slider .nav {
-    top: 50%;
-    transform: translateY(-70%);
-    font-size: 18px;
-    width: 56px;
-    height: 56px;
-  }
 }
 
+/* ==========================================================================
+   Responsive: <= 767px
+   ========================================================================== */
 @media (max-width: 767px) {
   .sustain {
     --slide-w: 267px;
@@ -251,7 +275,6 @@
 
   .sustain .slider {
     height: 295px;
-    /* 430px 상속 해제 → 이미지 아래로 딱 붙임 */
   }
 
   .sustain .slider li {
@@ -280,26 +303,19 @@
   }
 
   .sustain .slider li .label .arrow {
-    position: absolute;
-    right: 8px;
     top: 8px;
-  }
-
-  .sustain .pagenation {
-    top: auto;
-    bottom: 3px;
-    gap: 16px;
+    right: 8px;
   }
 
   .sustain .slider .nav {
     top: auto;
     bottom: 0;
-    transform: none;
     width: 36px;
     height: 36px;
-    font-size: 15px;
     border: 1px solid #ddd;
     box-shadow: none;
+    font-size: 15px;
+    transform: none;
   }
 
   .sustain .slider .nav.prev {
@@ -308,5 +324,11 @@
 
   .sustain .slider .nav.next {
     right: 0;
+  }
+
+  .sustain .pagenation {
+    top: auto;
+    bottom: 3px;
+    gap: 16px;
   }
 }

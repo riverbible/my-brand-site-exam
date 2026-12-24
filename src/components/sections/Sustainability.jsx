@@ -92,9 +92,8 @@ const Sustainability = () => {
   }
 
   const onPointerDown = (e) => {
-    // 좌클릭 또는 터치/펜만 허용, 컨트롤 버튼은 제외
     if (e.pointerType === 'mouse' && e.button !== 0) return
-    if (e.target.closest('button')) return
+    if (e.target.closest('button, a, .nav-wrap, .pagenation')) return
 
     pointerIdRef.current = e.pointerId
     startXRef.current = e.clientX
@@ -111,7 +110,7 @@ const Sustainability = () => {
     if (pointerIdRef.current !== e.pointerId) return
 
     const delta = e.clientX - startXRef.current
-    if (Math.abs(delta) > 6) {
+    if (Math.abs(delta) > 12) {
       movedRef.current = true
     }
 
@@ -123,6 +122,7 @@ const Sustainability = () => {
   const onPointerCancel = (e) => finishDrag(e, false)
 
   const onClickCapture = (e) => {
+    if (e.target.closest('button, .nav-wrap, .pagenation')) return
     if (movedRef.current) {
       e.preventDefault()
       e.stopPropagation()
