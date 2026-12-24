@@ -1,8 +1,8 @@
 .business .section-title .btn.sm {
-  position: absolute;
-  right: 0;
-  top: 50%;
-  transform: translateY(-50%);
+  position: static;
+  transform: none;
+  flex-shrink: 0;
+  white-space: nowrap;
 }
 
 .business .cards {
