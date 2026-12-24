@@ -146,3 +146,80 @@
   background-color: #000;
   transform: translateY(-3px);
 }
+
+@media (max-width: 1024px) {
+  .footer {
+    padding: 52px 0 60px;
+  }
+
+  .footer .fnb {
+    flex-wrap: wrap;
+    gap: 16px 28px;
+    margin-top: 44px;
+    padding-bottom: 28px;
+  }
+
+  .footer .bottom {
+    flex-direction: column;
+    gap: 20px;
+    margin-top: 28px;
+  }
+}
+
+@media (max-width: 767px) {
+  .footer {
+    padding: 44px 0 96px;
+    /* TOP 버튼과 겹치지 않도록 하단 여백 확보 */
+  }
+
+  .footer .top {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+  }
+
+  .footer .family {
+    width: 100%;
+  }
+
+  .footer .fnb {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px 16px;
+    margin-top: 36px;
+    padding-bottom: 24px;
+    font-size: 14px;
+  }
+
+  .footer .fnb li a,
+  .footer address,
+  .footer .policy a,
+  .footer .copy {
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+
+  .footer .bottom {
+    flex-direction: column;
+    gap: 18px;
+    margin-top: 24px;
+    font-size: 13px;
+  }
+
+  .footer .policy {
+    flex-wrap: wrap;
+    gap: 12px 20px;
+  }
+
+  .footer .copy {
+    margin-top: 28px;
+    font-size: 12px;
+  }
+
+  .top-btn {
+    right: 20px;
+    bottom: 20px;
+    width: 46px;
+    height: 46px;
+  }
+}

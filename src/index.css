@@ -100,22 +100,25 @@ html.lang-fade .footer {
 }
 
 .section-title .eyebrow {
-  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
   font-size: 14px;
   font-weight: 700;
   letter-spacing: 3px;
   color: #555;
 }
 
-.section-title .eyebrow::after {
-  display: block;
+.section-title .eyebrow::before {
   content: "";
-  position: absolute;
+  flex: 0 0 8px;
   width: 8px;
   height: 26px;
   background-color: var(--point);
-  left: -30px;
-  top: 0;
+}
+
+.section-title .eyebrow::after {
+  content: none;
 }
 
 .section-title h2 {
@@ -302,8 +305,14 @@ html.lang-fade .footer {
   }
 
   .section-title .eyebrow {
+    gap: 10px;
     font-size: 13px;
     letter-spacing: 2px;
+  }
+
+  .section-title .eyebrow::before {
+    width: 6px;
+    height: 22px;
   }
 
   .section-title h2 {
@@ -334,13 +343,13 @@ html.lang-fade .footer {
   }
 
   .section-title .eyebrow {
-    padding-left: 14px;
+    gap: 8px;
+    letter-spacing: 2px;
   }
 
-  .section-title .eyebrow::after {
-    left: 0;
-    right: 18px;
-    top: 3px;
+  .section-title .eyebrow::before {
+    width: 6px;
+    height: 18px;
   }
 
   .section .inner .btn.sm {
