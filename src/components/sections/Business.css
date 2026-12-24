@@ -129,7 +129,7 @@
     right: 20px;
   }
 
-  .business .cards li .icon::after{
+  .business .cards li .icon::after {
     content: "-";
   }
 
@@ -185,7 +185,7 @@
     order: -1;
   }
 
-  .business .cards li.active .text h3{
+  .business .cards li.active .text h3 {
     order: 0;
   }
 

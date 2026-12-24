@@ -55,3 +55,32 @@
   gap: 14px;
   flex-wrap: wrap;
 }
+
+@media (max-width:1024px) {
+  .recruit {
+    height: 420px;
+  }
+
+  .recruit .inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .recruit h2 {
+    font-size: 36px;
+    line-height: 1.3;
+  }
+}
+
+@media (max-width:767px) {
+  .recruit {
+    height: 518px;
+  }
+
+  .recruit h2 {
+    font-size: 28px;
+    line-height: 1.35;
+  }
+}

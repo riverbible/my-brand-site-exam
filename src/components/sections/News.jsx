@@ -20,6 +20,19 @@ const News = () => {
   const [animate, setAnimate] = useState(true)
   const isResettingRef = useRef(false)
 
+  const progress = ((current % news.length) + 1) / news.length * 100
+  const startX = useRef(0);
+
+  const onPointerDown = (e) => {
+    startX.current = e.clientX
+  }
+  const onPointerUp = (e) => {
+    const diff = e.clientX - startX.current
+
+    if (diff < -50) goNext();
+    if (diff > 50) goPrev();
+  }
+
   const goNext = () => {
     if (isResettingRef.current) return
     setAnimate(true)
@@ -95,6 +108,9 @@ const News = () => {
           <div className="arrows">
             <button type="button" onClick={goPrev} aria-label={t('common.prev')}>←</button>
             <button type="button" onClick={goNext} aria-label={t('common.next')}>→</button>
+          </div>
+          <div className="progress">
+            <span style={{ width: `${progress}%` }} />
           </div>
         </div>
       </div>
