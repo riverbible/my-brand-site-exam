@@ -107,6 +107,18 @@
 }
 
 @media (max-width:767px) {
+  .news .section-title {
+    flex-wrap: nowrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+
+  .news .section-title h2 {
+    margin: 0;
+  }
+
   .news .cards {
     --card-w: calc((100% - var(--gap)) / 1.6);
     width: calc(100vw - 40px);

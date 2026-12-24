@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import './Sustainability.css'
 import { useTranslation } from 'react-i18next'
 import SectionTitle from '../common/SectionTitle'
@@ -15,8 +15,8 @@ const slides = [
 
 const track = [...slides, ...slides]
 
-const SLIDE_W = 675
 const DELAY = 4000
+const DRAG_THRESHOLD = 50
 
 const Sustainability = () => {
   const { current, getOffset, goNext, goPrev, setCurrent } = useLoopSlider(track.length, {
@@ -24,8 +24,16 @@ const Sustainability = () => {
     center: true,
   })
 
-  // 처음부터 자동 재생하려면 true, 수동 시작이면 false
   const [isPlaying, setIsPlaying] = useState(true)
+  const [dragX, setDragX] = useState(0)
+  const [isDragging, setIsDragging] = useState(false)
+
+  const pointerIdRef = useRef(null)
+  const startXRef = useRef(0)
+  const dragXRef = useRef(0)
+  const movedRef = useRef(false)
+  const wasPlayingRef = useRef(true)
+
   const { t } = useTranslation()
   const titles = t('sustain.items', { returnObjects: true })
 
@@ -39,16 +47,87 @@ const Sustainability = () => {
     setCurrent(near)
   }
 
-  // 재생 중일 때만 DELAY 간격으로 다음 카드 이동
   useEffect(() => {
-    if (!isPlaying) return
+    if (!isPlaying || isDragging) return
 
     const timer = setInterval(() => {
       goNext()
     }, DELAY)
 
     return () => clearInterval(timer)
-  }, [isPlaying, goNext])
+  }, [isPlaying, isDragging, goNext])
+
+  const finishDrag = (e, shouldCommit) => {
+    if (pointerIdRef.current !== e.pointerId) return
+
+    if (e.currentTarget.hasPointerCapture?.(e.pointerId)) {
+      e.currentTarget.releasePointerCapture(e.pointerId)
+    }
+
+    const delta = dragXRef.current
+    pointerIdRef.current = null
+    dragXRef.current = 0
+
+    setIsDragging(false)
+    setDragX(0)
+
+    if (shouldCommit) {
+      if (delta < -DRAG_THRESHOLD) {
+        goNext()
+      } else if (delta > DRAG_THRESHOLD) {
+        goPrev()
+      }
+    }
+
+    if (wasPlayingRef.current) {
+      setIsPlaying(true)
+    }
+
+    // 드래그 직후 <a> 클릭이 발동하지 않도록 잠깐 차단
+    if (movedRef.current) {
+      requestAnimationFrame(() => {
+        movedRef.current = false
+      })
+    }
+  }
+
+  const onPointerDown = (e) => {
+    // 좌클릭 또는 터치/펜만 허용, 컨트롤 버튼은 제외
+    if (e.pointerType === 'mouse' && e.button !== 0) return
+    if (e.target.closest('button')) return
+
+    pointerIdRef.current = e.pointerId
+    startXRef.current = e.clientX
+    dragXRef.current = 0
+    movedRef.current = false
+    wasPlayingRef.current = isPlaying
+
+    e.currentTarget.setPointerCapture?.(e.pointerId)
+    setIsDragging(true)
+    setIsPlaying(false)
+  }
+
+  const onPointerMove = (e) => {
+    if (pointerIdRef.current !== e.pointerId) return
+
+    const delta = e.clientX - startXRef.current
+    if (Math.abs(delta) > 6) {
+      movedRef.current = true
+    }
+
+    dragXRef.current = delta
+    setDragX(delta)
+  }
+
+  const onPointerUp = (e) => finishDrag(e, true)
+  const onPointerCancel = (e) => finishDrag(e, false)
+
+  const onClickCapture = (e) => {
+    if (movedRef.current) {
+      e.preventDefault()
+      e.stopPropagation()
+    }
+  }
 
   return (
     <section className='section sustain' id="sustain">
@@ -57,23 +136,30 @@ const Sustainability = () => {
           eyebrow="Sustainability"
           title={t('sustain.title', { returnObjects: true })}
         />
-        <div className="slider">
+        <div
+          className={`slider ${isDragging ? 'is-dragging' : ''}`}
+          onPointerDown={onPointerDown}
+          onPointerMove={onPointerMove}
+          onPointerUp={onPointerUp}
+          onPointerCancel={onPointerCancel}
+          onClickCapture={onClickCapture}
+        >
           <ul className="slides">
             {track.map((slide, index) => {
               const offset = getOffset(index, current)
               const isCenter = offset === 0
               const title = titles[index % slides.length]
               return (
-                <li key={index}
+                <li
+                  key={index}
                   className={isCenter ? 'active' : ''}
                   style={{
-                    transform: `translate(calc(${offset} * var(--slide-w)), ${isCenter ? '0px' : 'var(--slide-y)'})`,
-                    transition: Math.abs(offset) > 2 ? 'none' : undefined,
+                    transform: `translate(calc(${offset} * var(--slide-w) + ${dragX}px), ${isCenter ? '0px' : 'var(--slide-y)'})`,
+                    transition: isDragging || Math.abs(offset) > 2 ? 'none' : undefined,
                   }}
-
                 >
-                  <img src={slide.img} alt={title} />
-                  <a href="#" className='label'>
+                  <img src={slide.img} alt={title} draggable={false} />
+                  <a href="#" className='label' draggable={false}>
                     <span className="arrow">↗</span>
                     <strong>{title}</strong>
                   </a>
@@ -98,7 +184,7 @@ const Sustainability = () => {
               className="pagenation"
               style={{
                 '--sustain-delay': `${DELAY}ms`,
-                '--ring-duration': `${Math.round(DELAY * 0.9)}ms`, // 예: 4000ms -> 3200ms
+                '--ring-duration': `${Math.round(DELAY * 0.9)}ms`,
               }}
             >
               {slides.map((_, index) => {

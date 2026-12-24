@@ -9,6 +9,21 @@
   height: 510px;
 }
 
+.sustain .slider {
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+  cursor: grab;
+}
+
+.sustain .slider.is-dragging {
+  cursor: grabbing;
+}
+
+.sustain .slider li img,
+.sustain .slider li .label {
+  -webkit-user-drag: none;
+}
+
 .sustain .slider li {
   z-index: 1;
 }

@@ -1,8 +1,6 @@
 .projects .btn.sm {
-  position: absolute;
-  right: 0;
-  top: 50%;
-  transform: translateY(-50%);
+  position: static;
+  transform: none;
   display: inline-flex;
   align-items: center;
   gap: 6px;
