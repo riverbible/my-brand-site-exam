@@ -42,6 +42,9 @@
 }
 
 .news .cards {
+  --gap: 20px;
+  /* 기존 5장 → 큰 화면에서 약 3.6장(오른쪽 bleed 포함) */
+  --card-w: calc((100% - var(--gap) * 3) / 3.6);
   display: flex;
   width: calc(min(100vw, var(--inner)) - 40px);
   margin: 0;
@@ -51,9 +54,9 @@
 
 .news .cards li {
   position: relative;
-  flex: 0 0 calc((100% - 18px * 4) / 5);
-  margin-right: 18px;
-  aspect-ratio: 240 / 268;
+  flex: 0 0 var(--card-w);
+  margin-right: var(--gap);
+  aspect-ratio: 320 / 400;
   overflow: hidden;
 }
 
@@ -82,11 +85,11 @@
 
 @media (max-width:1024px) {
   .news .cards {
+    --card-w: calc((100% - var(--gap) * 2) / 2.7);
     width: calc(100vw - 80px);
   }
 
   .news .cards li {
-    flex-basis: calc((100% - 18px * 2) / 2.7);
     aspect-ratio: 336 / 451;
   }
 
@@ -105,11 +108,11 @@
 
 @media (max-width:767px) {
   .news .cards {
+    --card-w: calc((100% - var(--gap)) / 1.6);
     width: calc(100vw - 40px);
   }
 
   .news .cards li {
-    flex-basis: calc((100% - 18px) / 1.6);
     aspect-ratio: 260 / 300;
   }
 
@@ -124,5 +127,32 @@
 
   .news .arrows {
     display: none;
+  }
+
+  .news .viewport {
+    overflow: hidden;
+    touch-action: pan-y pinch-zoom;
+    user-select: none;
+  }
+
+  .news .viewport:active {
+    cursor: grabbing;
+  }
+
+  .news .progress {
+    display: block;
+    width: calc(100vw - 40px);
+    /* 좌우 20px 패딩 기준 */
+    max-width: 100%;
+    height: 2px;
+    margin: 28px 0 0;
+    background: #ddd;
+  }
+
+  .news .progress span {
+    display: block;
+    height: 100%;
+    background: #111;
+    transition: width 0.4s;
   }
 }

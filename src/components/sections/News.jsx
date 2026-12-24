@@ -101,8 +101,13 @@ const News = () => {
 
   const onPointerUp = (e) => {
     const diff = e.clientX - startX.current
-    if (diff < -50) handleNext()
-    if (diff > 50) handlePrev()
+    if (diff < -30) handleNext()
+    if (diff > 30) handlePrev()
+    startX.current = 0
+  }
+
+  const onPointerCancel = () => {
+    startX.current = 0
   }
 
   return (
@@ -123,7 +128,7 @@ const News = () => {
             className="cards"
             onTransitionEnd={handleTransitionEnd}
             style={{
-              transform: `translateX(calc(-${current} * ((100% - 18px * 4) / 5 + 18px)))`,
+              transform: `translateX(calc(-${current} * (var(--card-w) + var(--gap))))`,
               transition: animate ? 'transform 0.35s ease' : 'none',
             }}
           >
@@ -140,9 +145,9 @@ const News = () => {
             <button type="button" onClick={handlePrev} aria-label={t('common.prev')}>←</button>
             <button type="button" onClick={handleNext} aria-label={t('common.next')}>→</button>
           </div>
-          <div className="progress">
-            <span style={{ width: `${progress}%` }} />
-          </div>
+        </div>
+        <div className="progress">
+          <span style={{ width: `${progress}%` }} />
         </div>
       </div>
     </section>
